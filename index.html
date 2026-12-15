@@ -3,205 +3,405 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shocksland | Barber at your comfort zone | Home service in Lagos</title>
-<meta name="description" content="Shocksland by Shola. A barber who comes to you. Cuts, tints, dreadlocks and braids at your comfort zone anywhere in Lagos. Book on WhatsApp.">
-<meta property="og:title" content="Shocksland | Barber at your comfort zone">
-<meta property="og:description" content="No shop, no queue. Shola comes to your door anywhere in Lagos. Book on WhatsApp.">
+<title>IRUN-OBA X T&amp;T | Home services in Lagos</title>
+<meta name="description" content="Barbers, fitness trainers and skilled artisans who come to your home in Lagos. See the price first, drop your location pin and book on WhatsApp.">
+<meta property="og:title" content="IRUN-OBA X T&amp;T | Home services in Lagos">
+<meta property="og:description" content="Trusted help at your door. See the price first, drop your pin, book on WhatsApp.">
 <meta property="og:image" content="images/work-09.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
-:root{--bg:#0e0d0b;--panel:#171512;--line:#2c2820;--gold:#d4a73a;--gold2:#f0cf7a;--cream:#f4efe6;--mute:#b9b1a2}
-*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
-h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
-.lead{color:var(--mute);margin:0 0 28px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-/* top bar */
-.bar{position:sticky;top:0;z-index:5;background:rgba(14,13,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-decoration:none;color:var(--gold2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#16120a;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:var(--gold2)}
-.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
-.btn.ghost:hover{background:#22201a}
-.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
-/* hero */
-.hero{padding:44px 0 36px}
-.hero .wrap{display:grid;gap:28px;align-items:center}
-.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.08;margin:10px 0 14px}
-.hero h1 em{color:var(--gold2);font-style:normal}
-.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:0 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;max-height:520px}
-.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.facts b{color:var(--cream)}
-@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
-/* profile + home service */
-.profile{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.avatar{position:relative;flex:none;width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);background:#22201a;overflow:hidden;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:34px;color:var(--gold2)}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pname{font-weight:700;font-size:18px;line-height:1.25}
-.psub{color:var(--mute);font-size:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#1d2a1b;border:1px solid #3f6b3a;color:#bff0b4;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;text-decoration:none}
-.badge i{width:9px;height:9px;border-radius:50%;background:#58d44a;display:inline-block;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,212,74,.6)}70%{box-shadow:0 0 0 8px rgba(88,212,74,0)}100%{box-shadow:0 0 0 0 rgba(88,212,74,0)}}
-@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
-.homeband{background:linear-gradient(90deg,#2a2210,#1a160c);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
-.homeband .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
-.homeband h2{font-size:clamp(22px,4vw,28px);margin:0 0 4px}
-.homeband p{margin:0;color:var(--mute)}
-.homeband b{color:var(--gold2)}
+body{background:#fff}
+.wrap{max-width:1100px;padding:0 20px}
+section{padding:64px 0;scroll-margin-top:60px}
+.alt{background:#f6f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:12px 0 14px}
+h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:8px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700}
+.lead{color:var(--mute);font-size:18px;margin:0 0 26px;max-width:40em}
+.top .nav{display:flex;gap:6px;align-items:center}
+.top .nav a.link{color:var(--cream);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px}
+.top .nav a.link:hover{color:var(--gold)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+.brand{white-space:nowrap}
+@media(max-width:760px){.top .nav a.link{display:none}.top{padding:12px 14px}}
+
+/* hero with changing photos */
+.heroband{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;background:#dfe5e0;padding:48px 0}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slides:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.heroband .wrap{position:relative;z-index:1;width:100%}
+.glass{max-width:620px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:30px;box-shadow:0 10px 40px rgba(22,32,27,.15)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.pills li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+
+/* how it works */
+.steps{display:grid;gap:16px;margin-top:24px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;margin-bottom:10px}
+.step h3{font-size:18px;margin:0 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+
 /* services */
-.groups{display:grid;gap:18px}
-@media(min-width:760px){.groups{grid-template-columns:1fr 1fr}}
-.group{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.group h3{font-size:20px;color:var(--gold2);margin-bottom:10px}
-.group ul{list-style:none;margin:0;padding:0}
-.group li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.group li:first-child{border-top:0}
-.sname{font-weight:600}
-.sprice{color:var(--gold2);font-variant-numeric:tabular-nums}
-.book{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center}
-.book:hover{background:var(--gold);color:#16120a}
-.note{color:var(--mute);font-size:14px;margin-top:16px}
-/* home + places */
-.two{display:grid;gap:18px}
-@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{font-size:22px;margin-bottom:10px}
-.big{font-size:26px;color:var(--gold2);font-weight:700}
-.card p{margin:6px 0;color:var(--mute)}
-.card p strong{color:var(--cream)}
-.places{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px;padding:0;list-style:none}
-.places li{background:#22201a;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
-.hours{width:100%;border-collapse:collapse;margin-top:6px}
-.hours td{padding:8px 0;border-top:1px solid var(--line)}
-.hours td:last-child{text-align:right;color:var(--gold2)}
+.cards{display:grid;gap:16px;margin-top:24px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards .card{margin:0;display:flex;flex-direction:column;gap:8px}
+.cards h3{font-size:20px;margin:0}
+.cards p{margin:0;color:var(--mute)}
+.ico{width:46px;height:46px;border-radius:12px;background:#e8f3ee;display:grid;place-items:center;color:var(--gold)}
+.ico svg{width:26px;height:26px}
+.chip{align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--mute);background:#f6f7f5}
+.chip.on{background:#e8f3ee;border-color:#b7d9c8;color:#14543d}
+
+/* price list and booking */
+.who{display:flex;gap:14px;align-items:center;margin:0 0 20px}
+.who .avatar{width:64px;height:64px;font-size:26px}
+.book{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.book{grid-template-columns:1.15fr .85fr}.summary{position:sticky;top:76px}}
+.group h3{font-size:16px;color:var(--gold2);margin:18px 0 6px;letter-spacing:.04em;text-transform:uppercase}
+.group:first-child h3{margin-top:0}
+.pick{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer;margin:0;font-weight:500}
+.pick input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+.pick .nm{flex:1}
+.pick .pr{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold2);white-space:nowrap}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.sumrow.total{font-size:20px;font-weight:700;color:var(--gold2)}
+.empty{color:var(--mute);margin:6px 0 0}
+.map{height:300px;border-radius:14px;border:1px solid var(--line);margin:8px 0}
+.btn[disabled],.btn.off{opacity:.45;pointer-events:none}
+
+/* trust, faq */
+.trust{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(3,1fr)}}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--mute)}
+
 /* gallery */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
-.shot{padding:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.shot:hover img{transform:scale(1.04)}
-@media(prefers-reduced-motion:reduce){.shot img{transition:none}html{scroll-behavior:auto}}
+.shot{padding:0;border:1px solid var(--line);background:#f6f7f5;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
-dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog img{max-width:94vw;max-height:88vh;border-radius:12px;display:block}
 dialog form{text-align:right;margin-bottom:8px}
-dialog button{background:var(--gold);border:0;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
-/* quote + footer */
-.quote{border-left:3px solid var(--gold);padding:6px 0 6px 20px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,4vw,26px);line-height:1.4;max-width:30em}
-.quote cite{display:block;margin-top:12px;font:14px system-ui,sans-serif;color:var(--mute);font-style:normal}
-footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+dialog button{background:#fff;border:0;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:34px 0 54px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
 footer a{color:var(--gold2)}
-.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="brand" href="#top">SHOCKSLAND</a>
-  <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Book on WhatsApp</a>
-</div></header>
+<header class="top">
+  <a class="brand" href="#top">IRUN-OBA X T&amp;T</a>
+  <nav class="nav" aria-label="Main">
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#services">Services</a>
+    <a class="link" href="#book">Prices</a>
+    <a class="link" href="profile.html">Find a provider</a>
+    <a class="btn" href="dashboard.html">Provider sign in</a>
+  </nav>
+</header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div>
-    <div class="profile">
-      <div class="avatar" aria-label="Profile picture of Shola"><span aria-hidden="true">S</span><img src="images/shola.jpg" alt="Portrait of Shola, barber and stylist" onerror="this.remove()"></div>
-      <div>
-        <div class="pname">Adedeji Theophilus Shola</div>
-        <div class="psub">Barber and stylist, Shocksland</div>
-        <a class="badge" href="#visit"><i></i>Available for home service</a>
+
+<section class="heroband" style="padding:48px 0"><div class="slides" aria-hidden="true">
+  <div class="slide on" style="background-image:url(images/work-09.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-05.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-01.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-06.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-03.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-07.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-02.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-04.jpg)"></div>
+  <div class="slide" style="background-image:url(images/work-08.jpg)"></div>
+</div>
+<div class="wrap"><div class="glass">
+  <div class="eyebrow">Lagos home services</div>
+  <h1>Trusted help, at your door.</h1>
+  <p class="lead" style="margin-bottom:22px">Barbers, fitness trainers and skilled artisans who come to you. See the price first, drop your location pin, then book on WhatsApp.</p>
+  <div class="btns" style="margin-top:0">
+    <a class="btn" href="#book">See prices and book</a>
+    <a class="btn ghost" href="profile.html">Find a provider</a>
+  </div>
+  <ul class="pills">
+    <li>Home service only</li>
+    <li>Lagos mainland to start</li>
+    <li>Providers approved before they appear</li>
+  </ul>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Four simple steps</h2>
+  <div class="steps">
+    <div class="step"><h3>Pick your services</h3><p>Choose what you want from the price list. The total updates as you tick.</p></div>
+    <div class="step"><h3>Drop your pin</h3><p>Tap the map or share your location, so the provider can find your door.</p></div>
+    <div class="step"><h3>Book on WhatsApp</h3><p>One tap sends your services, total and map pin to the provider.</p></div>
+    <div class="step"><h3>We come to you</h3><p>Agree the day and time, and the provider drives to your location.</p></div>
+  </div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap">
+  <div class="eyebrow">Services</div>
+  <h2>What we offer</h2>
+  <p class="lead" style="margin-bottom:0">Every service is home service. The provider comes to you.</p>
+  <div class="cards">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div><span class="chip on">Available now</span><h3>Barber and stylist</h3><p>Cuts, fades, tints, locs, braids and more at your home.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div><span class="chip">Starts January 2027</span><h3>Fitness training</h3><p>One to one personal training at your home, with a NASM certified trainer.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.1-.5-.5-2.1z"/></svg></div><span class="chip">Coming soon</span><h3>Plumbing</h3><p>Leak repair, pipe installation, water heaters and pumping machines.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><span class="chip">Coming soon</span><h3>Electrical</h3><p>House wiring, fault finding, sockets, switches and inverter connection.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10M14 6l4-4 4 4-4 4zM11 9l5 5"/></svg></div><span class="chip">Coming soon</span><h3>Carpentry</h3><p>Furniture making and repair, doors, frames, wardrobes and cabinets.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><span class="chip">Open to providers</span><h3>Have a skill?</h3><p>Create your page, add your services and prices, and get requests from clients near you.</p><p><a href="dashboard.html">Join as a provider</a></p></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="eyebrow">Prices and booking</div>
+  <h2>Book Shola, barber and stylist</h2>
+  <div class="who">
+    <div class="avatar" aria-hidden="true"><span>S</span></div>
+    <div><strong>Adedeji Theophilus Shola</strong><br><span class="sub" style="margin:0">6 years experience. Home service on the Lagos mainland for now.</span></div>
+  </div>
+  <div class="book">
+    <div>
+      <div class="card" style="margin:0">
+        <h3 style="margin:0 0 4px">1. Tick what you want</h3>
+        <p class="sub" style="margin:0 0 6px">Prices are for the service. A transport fare of &#8358;10,000 is added once per visit.</p>
+        <div id="list"></div>
       </div>
     </div>
-    <div class="eyebrow">Home service barber, Lagos</div>
-    <h1>Sharp cuts at <em>your comfort zone.</em></h1>
-    <p>I am Shola, 6 years behind the chair. No shop and no queue. I come to your home anywhere in Lagos.</p>
-    <div class="cta">
-      <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Book on WhatsApp</a>
-      <a class="btn ghost" href="#work">See my work</a>
+    <div class="summary">
+      <div class="card" style="margin:0 0 16px">
+        <h3 style="margin:0 0 4px">2. Your total</h3>
+        <div id="sumlines"><p class="empty">Nothing ticked yet.</p></div>
+        <div class="sumrow"><span>Services</span><span id="subtotal">&#8358;0</span></div>
+        <div class="sumrow"><span>Transport fare</span><span id="transport">&#8358;10,000</span></div>
+        <div class="sumrow total"><span>Total</span><span id="total">&#8358;10,000</span></div>
+      </div>
+      <div class="card" style="margin:0">
+        <h3 style="margin:0 0 4px">3. Drop your location pin</h3>
+        <p class="sub" style="margin:0 0 8px">Tap the map where you want the visit. The provider gets a map link that guides them to you.</p>
+        <label for="addr" style="margin-top:0">Your street or area</label>
+        <input id="addr" maxlength="120" placeholder="Example, 12 Adeniyi Jones, Ikeja" autocomplete="street-address">
+        <div class="btns" style="margin:10px 0 0"><button class="btn ghost small" type="button" id="useloc">Use my current location</button></div>
+        <div id="map" class="map" role="application" aria-label="Map. Tap to drop your pin."></div>
+        <div id="pinmsg" class="msg hide" role="status"></div>
+        <div class="btns"><a id="wa" class="btn off" href="#" rel="noopener">Book on WhatsApp</a></div>
+        <p class="sub" style="font-size:13px;margin:10px 0 0">Tick at least one service to unlock the button. Payment is agreed with Shola on WhatsApp.</p>
+      </div>
     </div>
-    <ul class="facts">
-      <li><b>6 years</b> experience</li>
-      <li>Home service across Lagos</li>
-    </ul>
   </div>
-  <div class="hero-img"><img src="images/work-09.jpg" alt="Twisted locs with a sharp fade and line-up by Shocksland" width="800" height="1067"></div>
 </div></section>
 
-<section class="homeband" aria-label="Home service"><div class="wrap">
-  <div>
-    <h2>I come to you</h2>
-    <p>Any day, any time, anywhere in Lagos. <b>&#8358;45,000</b> on the mainland, <b>&#8358;65,000</b> on the island. No extra fees added.</p>
+<section class="alt"><div class="wrap">
+  <div class="eyebrow">Why book here</div>
+  <h2>Clear and simple</h2>
+  <div class="trust">
+    <div class="step" style="counter-increment:none"><h3>See the price first</h3><p>The price list and the total are on the page before you book. No surprise charges.</p></div>
+    <div class="step" style="counter-increment:none"><h3>We find your door</h3><p>Your map pin goes straight to the provider, so there is no wrong turn and no long phone call.</p></div>
+    <div class="step" style="counter-increment:none"><h3>Approved providers</h3><p>New providers are checked by our team before their page shows to the public.</p></div>
   </div>
-  <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20would%20like%20to%20book%20home%20service.%20My%20area%20is%20">Book home service</a>
-</div></section>
-
-<section id="visit"><div class="wrap">
-  <h2>Home service prices</h2>
-  <p class="lead">I come to you, so you stay in your comfort zone.</p>
-  <div class="two">
-    <div class="card">
-      <h3>Mainland</h3>
-      <p><span class="big">&#8358;45,000</span></p>
-      <p>I come to your door, anywhere on the mainland, at a time that suits you.</p>
-    </div>
-    <div class="card">
-      <h3>Island</h3>
-      <p><span class="big">&#8358;65,000</span></p>
-      <p>I come to your door, anywhere on the island, at a time that suits you.</p>
-    </div>
-  </div>
-  <p class="note"><strong>No extra fees added.</strong> I am available at any time, in any location, based on what suits you. Message me to agree the day, time and your address.</p>
-  <p style="margin-top:16px"><a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20would%20like%20to%20book%20home%20service.%20My%20area%20is%20">Ask for home service</a></p>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <h2>Recent work</h2>
+  <div class="eyebrow">Our work</div>
+  <h2>Shola's recent work</h2>
   <p class="lead">Real clients, real cuts. Tap a photo to see it bigger.</p>
   <div class="grid"><button class="shot" type="button" data-src="images/work-01.jpg" data-alt="Short cut with a bleached blonde tint, front view"><img src="images/work-01.jpg" alt="Short cut with a bleached blonde tint, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-02.jpg" data-alt="Clean short cut, front view"><img src="images/work-02.jpg" alt="Clean short cut, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-03.jpg" data-alt="Short coily twists with a tapered neckline, back view"><img src="images/work-03.jpg" alt="Short coily twists with a tapered neckline, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-04.jpg" data-alt="Natural afro with a clean neckline, back view"><img src="images/work-04.jpg" alt="Natural afro with a clean neckline, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-05.jpg" data-alt="Top view of styled dreadlocks with a sharp hairline"><img src="images/work-05.jpg" alt="Top view of styled dreadlocks with a sharp hairline" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-06.jpg" data-alt="Low fade, side view"><img src="images/work-06.jpg" alt="Low fade, side view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-07.jpg" data-alt="Neat natural cut with a shaped hairline, front view"><img src="images/work-07.jpg" alt="Neat natural cut with a shaped hairline, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-08.jpg" data-alt="Short natural cut, back view"><img src="images/work-08.jpg" alt="Short natural cut, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-09.jpg" data-alt="Twisted locs with a sharp fade and line-up, side view"><img src="images/work-09.jpg" alt="Twisted locs with a sharp fade and line-up, side view" loading="lazy" width="800" height="1067"></button></div>
 </div></section>
 
-<section><div class="wrap">
-  <blockquote class="quote" style="margin:0">
-    Every cut is pure perfection and detailed to the last strand. From sharp fades and tinting to shaping and dreadlocks, always neat, always fresh.
-    <cite>Shocksland, @shocksland</cite>
-  </blockquote>
-  <p style="margin-top:28px"><a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Lock in your look on WhatsApp</a></p>
+<section id="faq" class="alt"><div class="wrap" style="max-width:800px">
+  <div class="eyebrow">Questions</div>
+  <h2>Good to know</h2>
+  <details><summary>Where do you work?</summary><p>Home service on the Lagos mainland for now. We will add more areas as we grow.</p></details>
+  <details><summary>What is the transport fare?</summary><p>&#8358;10,000 is added once to every home visit. The total on this page already includes it.</p></details>
+  <details><summary>How do I pay?</summary><p>You agree the payment with the provider on WhatsApp. There is no online payment on this site yet.</p></details>
+  <details><summary>When can you come?</summary><p>Send your request and agree the day and time on WhatsApp. Shola confirms what suits him.</p></details>
+  <details><summary>Can I join as a provider?</summary><p>Yes. Use Provider sign in to create your page. Our team approves it before it shows to the public.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div>&copy; Shocksland. Barber at your comfort zone, Lagos.</div>
-  <div><a href="https://instagram.com/shocksland" rel="noopener">Instagram @shocksland</a> &nbsp;|&nbsp; <a href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">WhatsApp</a></div>
+  <div><strong>IRUN-OBA X T&amp;T</strong><br>Home services, Lagos.</div>
+  <div><a href="#how">How it works</a> &nbsp;|&nbsp; <a href="#services">Services</a> &nbsp;|&nbsp; <a href="profile.html">Find a provider</a> &nbsp;|&nbsp; <a href="dashboard.html">Provider sign in</a></div>
+  <div><a href="https://instagram.com/shocksland" rel="noopener">Shola on Instagram</a></div>
 </div></footer>
-
 
 <dialog id="lb" aria-label="Photo viewer">
   <form method="dialog"><button>Close</button></form>
   <img id="lbimg" alt="">
 </dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="config.js"></script>
 <script>
-(function(){
-  var lb=document.getElementById('lb'),img=document.getElementById('lbimg');
-  document.querySelectorAll('.shot').forEach(function(b){
-    b.addEventListener('click',function(){
-      img.src=b.getAttribute('data-src');img.alt=b.getAttribute('data-alt');
-      if(lb.showModal){lb.showModal();}
+(function () {
+  // ---------- the name comes from config.js ----------
+  var name = (window.SHOCKS && window.SHOCKS.brand) || "IRUN-OBA X T&T";
+  document.querySelectorAll(".brand").forEach(function (b) { b.textContent = name.toUpperCase(); });
+
+  // ---------- changing photos in the top banner ----------
+  var slides = document.querySelectorAll(".slide");
+  var now = 0;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (slides.length > 1 && !still) {
+    setInterval(function () {
+      slides[now].classList.remove("on");
+      now = (now + 1) % slides.length;
+      slides[now].classList.add("on");
+    }, 6000);
+  }
+
+  // ---------- Shola's prices. Change a number here and the page updates ----------
+  var WA_NUMBER = "2348064611989";   // Shola's WhatsApp number
+  var TRANSPORT = 10000;             // transport fare added once per visit
+  var PRICES = [
+    { group: "Haircuts and colour", items: [
+      ["Haircut", 10000],
+      ["Female haircut", 15000],
+      ["Black dye", 10000],
+      ["Tint (gold and brown)", 25000],
+      ["White tint", 40000],
+      ["Coloured (adore)", 60000],
+      ["Texturizer", 15000],
+      ["Spotting wave", 15000]
+    ] },
+    { group: "Locs", items: [
+      ["Relocking", 40000],
+      ["Fresh locs", 80000],
+      ["Dread dye (black)", 20000]
+    ] },
+    { group: "Braids", items: [
+      ["Braids", 25000],
+      ["Cornrow", 40000]
+    ] }
+  ];
+
+  function naira(n) { return "₦" + Number(n).toLocaleString("en-US"); }
+
+  // ---------- build the tick list ----------
+  var list = document.getElementById("list");
+  var boxes = [];
+  PRICES.forEach(function (g) {
+    var wrap = document.createElement("div");
+    wrap.className = "group";
+    var h = document.createElement("h3");
+    h.textContent = g.group;
+    wrap.appendChild(h);
+    g.items.forEach(function (it) {
+      var label = document.createElement("label");
+      label.className = "pick";
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.addEventListener("change", update);
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = it[0];
+      var pr = document.createElement("span");
+      pr.className = "pr";
+      pr.textContent = naira(it[1]);
+      label.appendChild(box); label.appendChild(nm); label.appendChild(pr);
+      wrap.appendChild(label);
+      boxes.push({ box: box, name: it[0], price: it[1] });
+    });
+    list.appendChild(wrap);
+  });
+
+  // ---------- map pin ----------
+  var pin = null;          // the spot the client chose
+  var marker = null;
+  var map = L.map("map").setView([6.5244, 3.3792], 11);   // starts on Lagos
+  L.Icon.Default.imagePath = "vendor/leaflet/images/";
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+
+  function setPin(lat, lng) {
+    pin = { lat: Math.round(lat * 100000) / 100000, lng: Math.round(lng * 100000) / 100000 };
+    if (marker) marker.setLatLng([lat, lng]); else marker = L.marker([lat, lng]).addTo(map);
+    say("Pin placed. The provider will get a map link to this spot.", false);
+    update();
+  }
+  map.on("click", function (e) { setPin(e.latlng.lat, e.latlng.lng); });
+
+  var pinmsg = document.getElementById("pinmsg");
+  function say(text, bad) {
+    pinmsg.textContent = text || "";
+    pinmsg.className = "msg" + (bad ? " bad" : "") + (text ? "" : " hide");
+  }
+
+  document.getElementById("useloc").addEventListener("click", function () {
+    if (!navigator.geolocation) { say("This phone cannot share its location. Tap the map instead.", true); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      setPin(pos.coords.latitude, pos.coords.longitude);
+      map.setView([pos.coords.latitude, pos.coords.longitude], 16);
+    }, function () {
+      say("Could not get your location. Tap the map instead.", true);
     });
   });
-  lb.addEventListener('click',function(e){if(e.target===lb){lb.close();}});
+
+  // ---------- total and the WhatsApp message ----------
+  var addr = document.getElementById("addr");
+  addr.addEventListener("input", update);
+
+  function update() {
+    var picked = boxes.filter(function (b) { return b.box.checked; });
+    var sub = picked.reduce(function (s, b) { return s + b.price; }, 0);
+    var lines = document.getElementById("sumlines");
+    lines.textContent = "";
+    if (!picked.length) {
+      var p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "Nothing ticked yet.";
+      lines.appendChild(p);
+    }
+    picked.forEach(function (b) {
+      var row = document.createElement("div");
+      row.className = "sumrow";
+      var a = document.createElement("span"); a.textContent = b.name;
+      var c = document.createElement("span"); c.textContent = naira(b.price);
+      row.appendChild(a); row.appendChild(c);
+      lines.appendChild(row);
+    });
+    var total = picked.length ? sub + TRANSPORT : TRANSPORT;
+    document.getElementById("subtotal").textContent = naira(sub);
+    document.getElementById("transport").textContent = naira(TRANSPORT);
+    document.getElementById("total").textContent = naira(total);
+
+    // the message Shola receives
+    var msg = ["Hello Shola, I would like to book home service.", ""];
+    picked.forEach(function (b) { msg.push("- " + b.name + " " + naira(b.price)); });
+    msg.push("Transport fare " + naira(TRANSPORT));
+    msg.push("Total " + naira(total));
+    msg.push("");
+    if (addr.value.trim()) msg.push("My area " + addr.value.trim());
+    if (pin) msg.push("My location pin https://www.google.com/maps?q=" + pin.lat + "," + pin.lng);
+    msg.push("Please confirm the day and time.");
+    var wa = document.getElementById("wa");
+    wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg.join("\n"));
+    wa.className = "btn" + (picked.length ? "" : " off");
+  }
+  update();
+
+  // ---------- photo viewer ----------
+  var lb = document.getElementById("lb"), img = document.getElementById("lbimg");
+  document.querySelectorAll(".shot").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.getAttribute("data-src"); img.alt = b.getAttribute("data-alt");
+      if (lb.showModal) lb.showModal();
+    });
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
 })();
 </script>
 </body>
