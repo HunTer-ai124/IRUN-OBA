@@ -133,7 +133,7 @@ function fillProfile() {
   $("f_wa").value = me.whatsapp || "";
   $("f_ig").value = me.instagram || "";
   $("f_hm").value = me.home_price_mainland == null ? "" : me.home_price_mainland;
-  $("f_ho").value = me.home_price_outside == null ? "" : me.home_price_outside;
+  $("f_ho").value = "";   // mainland only for now, so the island price is cleared when you save
   $("f_hd").value = me.home_days || "";
 }
 

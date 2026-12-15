@@ -182,8 +182,7 @@ async function showStylist(slug) {
   // home service
   {
     var h = el("div", { class: "card" }, [el("h2", { text: "Home service" })]);
-    if (s.home_price_mainland != null) h.appendChild(el("p", { text: naira(s.home_price_mainland) + " on the mainland" }));
-    if (s.home_price_outside != null) h.appendChild(el("p", { text: naira(s.home_price_outside) + " on the island" }));
+    if (s.home_price_mainland != null) h.appendChild(el("p", { text: "Transport fare " + naira(s.home_price_mainland) + ", added once to each home visit on the mainland." }));
     h.appendChild(el("p", { class: "sub", text: s.home_days ? "Available " + s.home_days : "Available any day, at any time, in any location, based on your schedule." }));
     page.appendChild(h);
   }
