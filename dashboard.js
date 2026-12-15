@@ -387,6 +387,7 @@ async function loadRequests() {
       el("div", { class: "sub", style: "margin:2px 0;font-size:13px", text: (when ? when + " - " : "") + "Status " + x.status })
     ]);
     var box = el("div", { class: "btns", style: "margin:0" }, [
+      (typeof x.lat === "number" && typeof x.lng === "number") ? el("a", { class: "btn small", href: "https://www.google.com/maps/dir/?api=1&destination=" + x.lat + "," + x.lng, target: "_blank", rel: "noopener", text: "Get directions" }) : null,
       el("a", { class: "btn small", href: waLink(x.client_phone, "Hello " + x.client_name + ", this is " + me.brand_name + ". I got your request for home service."), text: "Reply on WhatsApp" }),
       el("button", { class: "btn ghost small", type: "button", text: x.status === "done" ? "Mark new" : "Mark done", onclick: async function () {
         await db.from("requests").update({ status: x.status === "done" ? "new" : "done" }).eq("id", x.id);

@@ -75,6 +75,39 @@ function requestCard(s) {
     form.appendChild(el("label", { for: x[1], text: x[0] }));
     form.appendChild(x[2]);
   });
+  // Optional map pin, so the provider can navigate straight to the client
+  var pinLat = null, pinLng = null, pinMap = null, pinMarker = null;
+  var pinBox = el("div", { class: "hide", id: "pinbox" }, [el("div", { id: "pinmap", class: "map" })]);
+  var pinMsg = el("div", { class: "msg hide", role: "status" });
+  function dropPin(lat, lng) {
+    pinLat = Math.round(lat * 100000) / 100000;
+    pinLng = Math.round(lng * 100000) / 100000;
+    if (pinMarker) pinMarker.setLatLng([lat, lng]); else pinMarker = L.marker([lat, lng]).addTo(pinMap);
+    say(pinMsg, "Pin placed. The provider will get a map link to this spot.");
+  }
+  function openMap() {
+    pinBox.className = "";
+    if (!pinMap) {
+      pinMap = makeMap("pinmap");
+      pinMap.on("click", function (e) { dropPin(e.latlng.lat, e.latlng.lng); });
+    }
+    setTimeout(function () { pinMap.invalidateSize(); }, 50);
+  }
+  var pinBtns = el("div", { class: "btns", style: "margin:8px 0" }, [
+    el("button", { class: "btn ghost small", type: "button", text: "Drop a map pin", onclick: openMap }),
+    el("button", { class: "btn ghost small", type: "button", text: "Use my current location", onclick: function () {
+      if (!navigator.geolocation) { openMap(); say(pinMsg, "This phone cannot share its location. Tap the map instead.", true); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        openMap();
+        dropPin(pos.coords.latitude, pos.coords.longitude);
+        pinMap.setView([pos.coords.latitude, pos.coords.longitude], 16);
+      }, function () { openMap(); say(pinMsg, "Could not get your location. Tap the map instead.", true); });
+    } })
+  ]);
+  form.appendChild(el("label", { text: "Map pin so I can find you (optional)" }));
+  form.appendChild(pinBtns);
+  form.appendChild(pinBox);
+  form.appendChild(pinMsg);
   form.appendChild(trap);
   form.appendChild(el("label", { for: "r_agree", style: "font-weight:400" }, [agree, el("span", { text: "I agree that " + (nice(s.full_name) || s.brand_name) + " can use my name and phone number only to reply to this request. It is not shared with anyone else." })]));
   form.appendChild(el("div", { class: "btns" }, [el("button", { class: "btn", type: "submit", text: "Send my request" })]));
@@ -86,7 +119,7 @@ function requestCard(s) {
     try { last = Number(localStorage.getItem("lastRequest")) || 0; } catch (x) {}
     if (Date.now() - last < 60000) { say(msg, "Please wait a minute before sending another request.", true); return; }
     say(msg, "Sending...");
-    var r = await db.from("requests").insert({
+    var row = {
       stylist_id: s.id,
       client_name: name.value.trim(),
       client_phone: phone.value.trim(),
@@ -95,7 +128,10 @@ function requestCard(s) {
       when_text: when.value.trim(),
       note: note.value.trim(),
       consent: true
-    });
+    };
+    // only send the pin when the client dropped one
+    if (pinLat !== null) { row.lat = pinLat; row.lng = pinLng; }
+    var r = await db.from("requests").insert(row);
     if (r.error) {
       // The database gives a plain message when a limit is hit, for example too many requests
       var friendly = r.error.code === "P0001" ? r.error.message : "Could not send. Please use the WhatsApp button instead.";
@@ -158,7 +194,7 @@ async function showStylist(slug) {
     services.forEach(function (x) {
       sc.appendChild(el("div", { class: "svc", style: "grid-template-columns:1fr auto" }, [
         el("span", { text: x.name }),
-        el("span", { style: "color:#f0cf7a", text: naira(x.price) })
+        el("span", { style: "color:#14543d;font-weight:600", text: naira(x.price) })
       ]));
     });
     page.appendChild(sc);

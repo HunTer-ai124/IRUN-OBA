@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shocksland | Barber at your comfort zone | Home service in Lagos</title>
+<meta name="description" content="Shocksland by Shola. A barber who comes to you. Cuts, tints, dreadlocks and braids at your comfort zone anywhere in Lagos. Book on WhatsApp.">
+<meta property="og:title" content="Shocksland | Barber at your comfort zone">
+<meta property="og:description" content="No shop, no queue. Shola comes to your door anywhere in Lagos. Book on WhatsApp.">
+<meta property="og:image" content="images/work-09.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0b;--panel:#171512;--line:#2c2820;--gold:#d4a73a;--gold2:#f0cf7a;--cream:#f4efe6;--mute:#b9b1a2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 28px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,13,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-decoration:none;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#16120a;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.btn.ghost:hover{background:#22201a}
+.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.08;margin:10px 0 14px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;max-height:520px}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--cream)}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+/* profile + home service */
+.profile{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.avatar{position:relative;flex:none;width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);background:#22201a;overflow:hidden;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:34px;color:var(--gold2)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pname{font-weight:700;font-size:18px;line-height:1.25}
+.psub{color:var(--mute);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#1d2a1b;border:1px solid #3f6b3a;color:#bff0b4;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;text-decoration:none}
+.badge i{width:9px;height:9px;border-radius:50%;background:#58d44a;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,212,74,.6)}70%{box-shadow:0 0 0 8px rgba(88,212,74,0)}100%{box-shadow:0 0 0 0 rgba(88,212,74,0)}}
+@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
+.homeband{background:linear-gradient(90deg,#2a2210,#1a160c);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.homeband .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.homeband h2{font-size:clamp(22px,4vw,28px);margin:0 0 4px}
+.homeband p{margin:0;color:var(--mute)}
+.homeband b{color:var(--gold2)}
+/* services */
+.groups{display:grid;gap:18px}
+@media(min-width:760px){.groups{grid-template-columns:1fr 1fr}}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.group h3{font-size:20px;color:var(--gold2);margin-bottom:10px}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.group li:first-child{border-top:0}
+.sname{font-weight:600}
+.sprice{color:var(--gold2);font-variant-numeric:tabular-nums}
+.book{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center}
+.book:hover{background:var(--gold);color:#16120a}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+/* home + places */
+.two{display:grid;gap:18px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:22px;margin-bottom:10px}
+.big{font-size:26px;color:var(--gold2);font-weight:700}
+.card p{margin:6px 0;color:var(--mute)}
+.card p strong{color:var(--cream)}
+.places{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px;padding:0;list-style:none}
+.places li{background:#22201a;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.hours{width:100%;border-collapse:collapse;margin-top:6px}
+.hours td{padding:8px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--gold2)}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+.shot{padding:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}html{scroll-behavior:auto}}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-width:94vw;max-height:88vh;border-radius:12px;display:block}
+dialog form{text-align:right;margin-bottom:8px}
+dialog button{background:var(--gold);border:0;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
+/* quote + footer */
+.quote{border-left:3px solid var(--gold);padding:6px 0 6px 20px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,4vw,26px);line-height:1.4;max-width:30em}
+.quote cite{display:block;margin-top:12px;font:14px system-ui,sans-serif;color:var(--mute);font-style:normal}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold2)}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top">SHOCKSLAND</a>
+  <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Book on WhatsApp</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="profile">
+      <div class="avatar" aria-label="Profile picture of Shola"><span aria-hidden="true">S</span><img src="images/shola.jpg" alt="Portrait of Shola, barber and stylist" onerror="this.remove()"></div>
+      <div>
+        <div class="pname">Adedeji Theophilus Shola</div>
+        <div class="psub">Barber and stylist, Shocksland</div>
+        <a class="badge" href="#visit"><i></i>Available for home service</a>
+      </div>
+    </div>
+    <div class="eyebrow">Home service barber, Lagos</div>
+    <h1>Sharp cuts at <em>your comfort zone.</em></h1>
+    <p>I am Shola, 6 years behind the chair. No shop and no queue. I come to your home anywhere in Lagos.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Book on WhatsApp</a>
+      <a class="btn ghost" href="#work">See my work</a>
+    </div>
+    <ul class="facts">
+      <li><b>6 years</b> experience</li>
+      <li>Home service across Lagos</li>
+    </ul>
+  </div>
+  <div class="hero-img"><img src="images/work-09.jpg" alt="Twisted locs with a sharp fade and line-up by Shocksland" width="800" height="1067"></div>
+</div></section>
+
+<section class="homeband" aria-label="Home service"><div class="wrap">
+  <div>
+    <h2>I come to you</h2>
+    <p>Any day, any time, anywhere in Lagos. <b>&#8358;45,000</b> on the mainland, <b>&#8358;65,000</b> on the island. No extra fees added.</p>
+  </div>
+  <a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20would%20like%20to%20book%20home%20service.%20My%20area%20is%20">Book home service</a>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>Home service prices</h2>
+  <p class="lead">I come to you, so you stay in your comfort zone.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Mainland</h3>
+      <p><span class="big">&#8358;45,000</span></p>
+      <p>I come to your door, anywhere on the mainland, at a time that suits you.</p>
+    </div>
+    <div class="card">
+      <h3>Island</h3>
+      <p><span class="big">&#8358;65,000</span></p>
+      <p>I come to your door, anywhere on the island, at a time that suits you.</p>
+    </div>
+  </div>
+  <p class="note"><strong>No extra fees added.</strong> I am available at any time, in any location, based on what suits you. Message me to agree the day, time and your address.</p>
+  <p style="margin-top:16px"><a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20would%20like%20to%20book%20home%20service.%20My%20area%20is%20">Ask for home service</a></p>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Recent work</h2>
+  <p class="lead">Real clients, real cuts. Tap a photo to see it bigger.</p>
+  <div class="grid"><button class="shot" type="button" data-src="images/work-01.jpg" data-alt="Short cut with a bleached blonde tint, front view"><img src="images/work-01.jpg" alt="Short cut with a bleached blonde tint, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-02.jpg" data-alt="Clean short cut, front view"><img src="images/work-02.jpg" alt="Clean short cut, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-03.jpg" data-alt="Short coily twists with a tapered neckline, back view"><img src="images/work-03.jpg" alt="Short coily twists with a tapered neckline, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-04.jpg" data-alt="Natural afro with a clean neckline, back view"><img src="images/work-04.jpg" alt="Natural afro with a clean neckline, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-05.jpg" data-alt="Top view of styled dreadlocks with a sharp hairline"><img src="images/work-05.jpg" alt="Top view of styled dreadlocks with a sharp hairline" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-06.jpg" data-alt="Low fade, side view"><img src="images/work-06.jpg" alt="Low fade, side view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-07.jpg" data-alt="Neat natural cut with a shaped hairline, front view"><img src="images/work-07.jpg" alt="Neat natural cut with a shaped hairline, front view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-08.jpg" data-alt="Short natural cut, back view"><img src="images/work-08.jpg" alt="Short natural cut, back view" loading="lazy" width="800" height="1067"></button><button class="shot" type="button" data-src="images/work-09.jpg" data-alt="Twisted locs with a sharp fade and line-up, side view"><img src="images/work-09.jpg" alt="Twisted locs with a sharp fade and line-up, side view" loading="lazy" width="800" height="1067"></button></div>
+</div></section>
+
+<section><div class="wrap">
+  <blockquote class="quote" style="margin:0">
+    Every cut is pure perfection and detailed to the last strand. From sharp fades and tinting to shaping and dreadlocks, always neat, always fresh.
+    <cite>Shocksland, @shocksland</cite>
+  </blockquote>
+  <p style="margin-top:28px"><a class="btn" href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">Lock in your look on WhatsApp</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>&copy; Shocksland. Barber at your comfort zone, Lagos.</div>
+  <div><a href="https://instagram.com/shocksland" rel="noopener">Instagram @shocksland</a> &nbsp;|&nbsp; <a href="https://wa.me/2348064611989?text=Hello%20Shola%2C%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20session.">WhatsApp</a></div>
+</div></footer>
+
+
+<dialog id="lb" aria-label="Photo viewer">
+  <form method="dialog"><button>Close</button></form>
+  <img id="lbimg" alt="">
+</dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lbimg');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){
+      img.src=b.getAttribute('data-src');img.alt=b.getAttribute('data-alt');
+      if(lb.showModal){lb.showModal();}
+    });
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb){lb.close();}});
+})();
+</script>
+</body>
+</html>

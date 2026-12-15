@@ -1,10 +1,10 @@
-// Shared helpers for the Shocksland pages
+// Shared helpers for all the pages
 
 var cfg = window.SHOCKS || {};
 // The pages only work after the 2 settings in config.js are filled in
 var configured = !!(cfg.url && cfg.key && cfg.url.indexOf("YOUR_") !== 0 && cfg.key.indexOf("YOUR_") !== 0);
 // The platform name comes from config.js, so a rename is one edit
-var BRAND = cfg.brand || "Irun Oba";
+var BRAND = cfg.brand || "IRUN-OBA X T&T";
 document.querySelectorAll(".brand").forEach(function (b) { b.textContent = BRAND.toUpperCase(); });
 
 // The kinds of provider on the platform. The keys must match the database check.
