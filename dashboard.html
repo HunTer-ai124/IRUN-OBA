@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="dashboard.html">PLATFORM</a>
+  <div id="topright"></div>
+</header>
+
+<main class="wrap">
+
+  <!-- Shown until config.js is filled in -->
+  <div id="setup" class="card" hidden>
+    <h2>One setup step left</h2>
+    <p class="sub">Open the file config.js, paste your Supabase Publishable key between the quotes, save it, and upload the site again.</p>
+  </div>
+
+  <!-- Sign in or create an account -->
+  <div id="auth" class="card" hidden>
+    <h2>Provider sign in</h2>
+    <p class="sub">Log in to edit your profile, services, photos and locations. New here? Fill the form and tap Create account.</p>
+    <form id="authform" autocomplete="on">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password (at least 8 characters)</label>
+      <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+      <div class="btns">
+        <button class="btn" type="submit" id="loginbtn">Log in</button>
+        <button class="btn ghost" type="button" id="signupbtn">Create account</button>
+      </div>
+      <div id="authmsg" class="msg hide" role="status"></div>
+    </form>
+  </div>
+
+  <!-- First time only, make the profile -->
+  <div id="create" class="card" hidden>
+    <h2>Create your profile</h2>
+    <p class="sub">Choose how your name shows to clients. You can change everything later.</p>
+    <form id="createform">
+      <label for="c_brand">Your brand name</label>
+      <input id="c_brand" placeholder="Example, Shola's Cuts" required>
+      <label for="c_full">Your full name</label>
+      <input id="c_full" required>
+      <label for="c_cat">What do you do</label>
+      <select id="c_cat"></select>
+      <label for="c_slug">Your page name (letters, numbers and dashes)</label>
+      <input id="c_slug" placeholder="Example, sholas-cuts" pattern="[a-z0-9\-]+" required>
+      <div class="btns"><button class="btn" type="submit">Create my profile</button></div>
+      <div id="createmsg" class="msg hide" role="status"></div>
+    </form>
+  </div>
+
+  <!-- The editor -->
+  <div id="app" hidden>
+    <div class="card">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div class="avatar" id="avatar"></div>
+        <div style="flex:1;min-width:200px">
+          <h2 id="whoname" style="margin-bottom:2px"></h2>
+          <p class="sub" style="margin-bottom:10px">Your profile picture. Choose any photo you like.</p>
+          <input id="avatarfile" type="file" accept="image/*" aria-label="Choose a profile picture">
+          <div id="avatarmsg" class="msg hide" role="status"></div>
+          <div id="pending" class="msg bad hide" role="status"></div>
+          <p style="margin:12px 0 0"><a id="viewpage" href="#">View my public page</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-panel="p_profile" role="tab">Profile</button>
+      <button class="tab" data-panel="p_requests" role="tab" id="reqtab">Requests</button>
+      <button class="tab" data-panel="p_services" role="tab">Services and prices</button>
+      <button class="tab" data-panel="p_photos" role="tab">Work photos</button>
+      <button class="tab" data-panel="p_places" role="tab">Areas I cover</button>
+    </div>
+
+    <section id="p_profile" class="card">
+      <h2>Profile details</h2>
+      <form id="profileform">
+        <div class="row two">
+          <div><label for="f_brand">Brand name</label><input id="f_brand" required></div>
+          <div><label for="f_full">Full name</label><input id="f_full" required></div>
+        </div>
+        <label for="f_cat">What do you do</label>
+        <select id="f_cat"></select>
+        <label for="f_bio">About you</label>
+        <textarea id="f_bio" placeholder="Tell clients what you do best and what you bring to their door."></textarea>
+        <div class="row three">
+          <div><label for="f_years">Years of experience</label><input id="f_years" type="number" min="0" max="60"></div>
+          <div><label for="f_wa">WhatsApp number</label><input id="f_wa" inputmode="tel" placeholder="08012345678"></div>
+          <div><label for="f_ig">Instagram</label><input id="f_ig" placeholder="shocksland"></div>
+        </div>
+        <div class="row three">
+          <div><label for="f_hm">Home service price, mainland (naira)</label><input id="f_hm" type="number" min="0"></div>
+          <div><label for="f_ho">Home service price, island (naira)</label><input id="f_ho" type="number" min="0"></div>
+          <div><label for="f_hd">Days (leave empty if you are available any day)</label><input id="f_hd" placeholder="Leave empty for any day"></div>
+        </div>
+        <div class="btns"><button class="btn" type="submit">Save profile</button></div>
+        <div id="profilemsg" class="msg hide" role="status"></div>
+      </form>
+    </section>
+
+    <section id="p_requests" class="card" hidden>
+      <h2>Requests from clients</h2>
+      <p class="sub">When a client fills the form on your page, it shows here. Tap Reply on WhatsApp to answer them.</p>
+      <ul id="requestlist" class="list"></ul>
+    </section>
+
+    <section id="p_services" class="card" hidden>
+      <h2>Services and prices</h2>
+      <p class="sub">List what you offer with a price in naira. Trainers can add session packages, for example 10 sessions. Clients see this list on your page.</p>
+      <form id="serviceform">
+        <div class="row two">
+          <div><label for="s_name">Service or package</label><input id="s_name" maxlength="80" placeholder="Example, Low fade with line-up" required></div>
+          <div><label for="s_price">Price (naira)</label><input id="s_price" type="number" min="0" max="10000000" inputmode="numeric" required></div>
+        </div>
+        <div class="btns"><button class="btn" type="submit">Add to my list</button></div>
+        <div id="servicemsg" class="msg hide" role="status"></div>
+      </form>
+      <ul id="servicelist" class="list"></ul>
+    </section>
+
+    <section id="p_photos" class="card" hidden>
+      <h2>Work photos</h2>
+      <p class="sub">Show your best work. Add a before photo too if you have one. Only use photos of clients who said yes.</p>
+      <form id="photoform">
+        <div class="row two">
+          <div><label for="w_after">After photo (needed)</label><input id="w_after" type="file" accept="image/*" required></div>
+          <div><label for="w_before">Before photo (optional)</label><input id="w_before" type="file" accept="image/*"></div>
+        </div>
+        <label for="w_cap">Short note (optional)</label>
+        <input id="w_cap" placeholder="Example, Low fade with line-up">
+        <div class="btns"><button class="btn" type="submit">Upload photo</button></div>
+        <div id="photomsg" class="msg hide" role="status"></div>
+      </form>
+      <div id="photolist" class="thumbs"></div>
+    </section>
+
+    <section id="p_places" class="card" hidden>
+      <h2>Areas I cover</h2>
+      <p class="sub">You go to your clients, so tap the map to mark the areas you cover, give each a name, then save.</p>
+      <div id="map" class="map"></div>
+      <div class="btns" style="margin-top:0"><button class="btn ghost small" type="button" id="usemyloc">Use my current location</button></div>
+      <form id="placeform">
+        <div class="row two">
+          <div><label for="l_label">Name of this place</label><input id="l_label" placeholder="Example, Yaba and Surulere" required></div>
+          <div><label for="l_addr">Extra note (optional)</label><input id="l_addr"></div>
+        </div>
+        <div class="btns"><button class="btn" type="submit">Save this location</button></div>
+        <div id="placemsg" class="msg hide" role="status"></div>
+      </form>
+      <ul id="placelist" class="list"></ul>
+    </section>
+  </div>
+</main>
+
+<script src="vendor/supabase.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
